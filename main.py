@@ -3,13 +3,13 @@
 Writes exactly one emoji expressing today's wallet state
 to /output/entry.txt.
 
-Entry: U+1F4B8 MONEY WITH WINGS — the wallet flying away.
+Entry: U+1FAE0 MELTING FACE — the wallet melting away.
 """
 
 import os
 import unicodedata
 
-ENTRY = "💸"
+ENTRY = "🫠"
 
 
 def main():
@@ -22,6 +22,13 @@ def main():
         raise ValueError("Entry must not be whitespace")
     if unicodedata.category(ENTRY)[0] not in ("S",):
         raise ValueError(f"Entry must be a symbol/emoji, got {unicodedata.category(ENTRY)}")
+    # Belt-and-braces: forbid any combining/joining code points even
+    # though len(ENTRY) == 1 already rules a sequence out, and require
+    # exactly one 4-byte UTF-8 emoji code point.
+    if ord(ENTRY) in (0x200D, 0xFE0F) or 0x1F3FB <= ord(ENTRY) <= 0x1F3FF:
+        raise ValueError("Entry must not be a ZWJ, variation selector, or skin-tone modifier")
+    if len(ENTRY.encode("utf-8")) != 4:
+        raise ValueError(f"Entry must be 4 bytes in UTF-8, got {len(ENTRY.encode('utf-8'))}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")

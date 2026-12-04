@@ -7,7 +7,7 @@
 One Emoji for Your Wallet Today — make.fun entry. `main.py` writes exactly
 one emoji to `/output/entry.txt`.
 
-Entry: 💸 (U+1F4B8 MONEY WITH WINGS — the wallet flying away), a single
+Entry: 🫠 (U+1FAE0 MELTING FACE — the wallet melting away), a single
 Unicode code point, 4 bytes in UTF-8, plus a trailing newline.
 
 ## Run it
