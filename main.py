@@ -3,13 +3,13 @@
 Writes exactly one emoji expressing today's wallet state
 to /output/entry.txt.
 
-Entry: U+1FAE0 MELTING FACE — the wallet melting away.
+Entry: U+1FAA4 MOUSE TRAP — the wallet is a trap today.
 """
 
 import os
 import unicodedata
 
-ENTRY = "🫠"
+ENTRY = "🪤"
 
 
 def main():
@@ -25,6 +25,9 @@ def main():
     # Belt-and-braces: forbid any combining/joining code points even
     # though len(ENTRY) == 1 already rules a sequence out, and require
     # exactly one 4-byte UTF-8 emoji code point.
+    # This version's entry is exactly U+1FAA4 MOUSE TRAP.
+    if ord(ENTRY) != 0x1FAA4:
+        raise ValueError(f"Entry must be U+1FAA4 MOUSE TRAP, got U+{ord(ENTRY):04X}")
     if ord(ENTRY) in (0x200D, 0xFE0F) or 0x1F3FB <= ord(ENTRY) <= 0x1F3FF:
         raise ValueError("Entry must not be a ZWJ, variation selector, or skin-tone modifier")
     if len(ENTRY.encode("utf-8")) != 4:
